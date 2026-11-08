@@ -13,6 +13,6 @@ public class LoginRequest {
     private String email;
 
     @NotBlank(message = "Password cannot be empty")
-    @Size(max = 60)
+    @Size(max = 64)
     private String password;
 }

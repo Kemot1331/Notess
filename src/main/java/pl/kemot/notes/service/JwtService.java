@@ -25,6 +25,7 @@ public class JwtService {
     public String generateToken(Long userId) {
         JwtBuilder builder = Jwts.builder();
         builder.subject(userId.toString());
+
         builder.issuedAt(new Date());
         builder.expiration(new Date(System.currentTimeMillis() + expiration));
         builder.signWith(getSigningKey());
