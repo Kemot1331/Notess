@@ -1,0 +1,198 @@
+.modal-overlay{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    inset: 0;
+    background-color: rgba(26, 26, 26, 0.35);
+}
+.modal-content{
+    height: auto;
+    max-height: min(600px, 90vh);
+    width: min(420px, 90vw);
+    border-radius: 24px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    /* background-color: #ffb3ba; */
+}
+.title-container{
+    width: 100%;
+    margin-top: 2%;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+.title-container > input[type=text]{
+    width: 80vw;
+    height: 9vh;
+    font-family: inherit;
+    border: none;
+    font-size: 20px;
+    font-weight: 300;
+    color: #1a1a1a;
+    background-color: transparent;
+}
+.title-container > input[type=text]:focus{
+    outline: none;
+}
+.title-container > input[type=text]::placeholder{
+    color: rgba(51, 51, 51, 0.45);
+}
+.description-container{
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+.description-container > textarea{
+    font-family: inherit;
+    width: 100%;
+    padding: 4px 2px;
+    background-color: transparent;
+    font-size: 14px;
+    color: #333;
+    border: none;
+    resize: none;
+    scrollbar-color: rgba(0, 0, 0, 0.4) transparent;
+}
+.description-container > textarea::placeholder{
+    color: rgba(51, 51, 51, 0.45);
+}
+.description-container > textarea:focus{
+    outline: none;
+}
+.switch-buttons-container{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3vh;
+    flex-wrap: wrap;
+}
+.color-dots-picker{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.add-note-modal-button{
+    border: none;
+    padding: 11px;
+    font-size: 18px;
+    background-color: #1a1a1a;
+    color: #d4d0d0;
+    cursor: pointer;
+    font-weight: lighter;
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.15s ease;
+}
+.bottom-buttons{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4vh;
+    flex-wrap: wrap;
+}
+.add-note-modal-button:hover{
+    transform: scale(1.06);
+    background-color: #2a2a2a;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .2s;
+  transition: .2s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .2s;
+  transition: .2s;
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='rotate(-45 12 12)'%3E%3Cpath d='M12 14v8'/%3E%3Cpath d='M9 4h6'/%3E%3Cpath d='M15 4v6.5l2 3.5H7l2-3.5V4'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlayFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modalPopIn {
+  0% { opacity: 0; transform: translateY(15px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes modalPopOut {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(15px) scale(0.9); }
+}
+
+.modal-overlay {
+  animation: overlayFadeIn 0.2s ease forwards;
+}
+.modal-overlay.closing {
+  animation: overlayFadeOut 0.2s ease forwards;
+}
+
+.modal-content {
+  animation: modalPopIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.modal-content.closing {
+  animation: modalPopOut 0.2s ease-in forwards;
+}
+.no-title-error{
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    color: rgb(182, 37, 37);
+}

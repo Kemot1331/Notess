@@ -1,0 +1,93 @@
+*{
+  box-sizing: border-box;
+}
+body{
+  margin: 0;
+  font-family: "Google Sans";
+}
+.app-container{
+  display: flex;
+  min-height: 100vh;
+  flex-direction: row;
+}
+
+main{
+  width: 100%;
+}
+.main-title{
+  letter-spacing: 0.5px;
+}
+.main-title > h1{
+  font-size: 40px;
+  margin-left: 3.2vw;
+}
+.note-classification{
+  margin-left: 3.2vw;
+}
+.notes-grid{
+  margin-left: 3vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  gap: 1.5vw;
+  flex-wrap: wrap;
+  margin-bottom: 6vh;
+}
+.handle-loading-and-error{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: none;
+}
+.handle-loading-and-error > p{
+  font-size: 24px;
+}
+.top-bar-container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+.log-out-button {
+    width: 5vw;
+    margin-left: 1vw;
+    padding: 3%;
+    border: none;
+    outline: none;
+    background-color: #1a1b1a;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.15s ease,
+                box-shadow 0.2s ease;
+}
+
+.log-out-button:hover {
+    background-color: #333533;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+}
+.log-out-button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.log-out-button:focus-visible {
+    outline: 2px solid #1a1b1a;
+    outline-offset: 3px;
+}
+.user-section{
+  display: flex;
+  align-items: center;
+  justify-content: right;
+  margin-right: 3vw;
+}
