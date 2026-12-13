@@ -1,0 +1,88 @@
+.note-card{
+    min-height: 250px;
+    width: 250px;
+    border-radius: 24px;
+    padding: 25px;
+    display: flex;
+    background-color: rgb(194, 194, 86);
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+.note-title{
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1.4;
+    margin: 0;
+    color: #1a1a1a;
+    width: 80%;
+}
+.note-description{
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.4;
+    margin: 0;
+    color: #333;
+    overflow: hidden;
+    display: -webkit-box;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.note-top-container{
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 15px;
+}
+.note-date{
+    font-size: 14px;
+    color: #555;
+    font-weight: 200;
+}
+.note-footer{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.note-actions-wrapper{
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    margin-bottom: 8px;
+}
+
+.action-menu{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 12px;
+}
+@keyframes popUpWithFade {
+  0%{
+    opacity: 0;
+    transform: translateY(15px) scale(0.7);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.action-menu > * {
+  opacity: 0;
+  animation: popUpWithFade 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.action-menu > *:nth-child(2){
+  animation-delay: 0.05s;
+}
+.action-menu > *:nth-child(1){
+  animation-delay: 0.08s;
+}
